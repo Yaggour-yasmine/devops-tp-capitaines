@@ -16,6 +16,7 @@ COPY --from=builder /install /usr/local
 COPY app.py .
 
 RUN python -m pip install --no-cache-dir --upgrade pip "setuptools>=82.0.0" "wheel>=0.46.2" "jaraco.context>=6.1.0"
+RUN python -m pip check && python -m pip uninstall -y pip
 
 USER appuser
 
