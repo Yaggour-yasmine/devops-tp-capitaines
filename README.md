@@ -60,3 +60,31 @@ docker ps
 ```
 
 Les deux endpoints ont renvoyé `{"status":"ok"}`. Les conteneurs staging et production sont devenus `healthy`. Docker Desktop doit être démarré ; juste après le lancement, leur état peut afficher `starting` avant de passer à `healthy`.
+## Docker et Prometheus
+
+### Construction et démarrage local
+
+```bash
+docker compose up --build -d
+docker compose ps
+curl http://localhost:5000/health
+```
+
+Prometheus : http://localhost:9090
+
+La requête `up` doit retourner 1.
+
+### Utilisation de l'image publiée sur GHCR
+
+```bash
+docker pull ghcr.io/yaggour-yasmine/devops-tp-capitaines:latest
+docker run --rm -p 5000:5000 ghcr.io/yaggour-yasmine/devops-tp-capitaines:latest
+```
+
+Dans un autre terminal :
+
+```bash
+curl http://localhost:5000/health
+```
+
+Résultat attendu : `{"status":"ok"}`.
