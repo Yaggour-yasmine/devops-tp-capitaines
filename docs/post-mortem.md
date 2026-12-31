@@ -24,3 +24,4 @@ Application indisponible environ 7 minutes (environnement local de test).
 - Ajouter une alerte Prometheus quand up = 0.
 - Vérifier que le port est libre avant de déployer.
 - Étiqueter les images avec un numéro de version, pour faciliter le retour arrière.
+docs\post-mortem.md
